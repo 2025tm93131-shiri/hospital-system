@@ -1,0 +1,31 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Doctor {
+  doctor_id      Int      @id @default(autoincrement())
+  name           String
+  email          String   @unique
+  phone          String   @unique
+  department     String
+  specialization String
+  created_at     DateTime @default(now())
+
+ 
+  slots          DoctorSlot[]
+}
+
+model DoctorSlot {
+  slot_id    Int      @id @default(autoincrement())
+  doctor_id  Int
+  start_time DateTime
+  end_time   DateTime
+
+  doctor Doctor @relation(fields: [doctor_id], references: [doctor_id])
+}
